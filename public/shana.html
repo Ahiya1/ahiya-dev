@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#24101A">
+<meta property="og:type" content="website">
+<meta property="og:title" content="שנה טובה, בוטמנים">
+<meta property="og:description" content="רימון אחד, שמונה גרעינים, וברכה לשנה של שלום, שפע, בריאות ואהבה. לחצו על הגרעין שלכם.">
+<meta property="og:url" content="https://www.ahiya.dev/shana">
+<meta property="og:image" content="https://www.ahiya.dev/shana-og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍎</text></svg>">
+<title>שנה טובה, בוטמנים</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@300;500;800;900&family=David+Libre:wght@400;500;700&family=Heebo:wght@300;400&display=swap">
+<style>
+  :root {
+    --wine: #24101A;
+    --wine-2: #2F1522;
+    --wine-3: #3B1B2B;
+    --ivory: #F4E7D4;
+    --ivory-dim: #CDB4A3;
+    --gold: #E0B255;
+    --honey: #F6D888;
+    --pom: #C63C4D;
+    --pom-deep: #8F2334;
+    --pom-light: #E86D7B;
+    --rule: rgba(224,178,85,.22);
+    --display: "Frank Ruhl Libre", "David Libre", Georgia, serif;
+    --body: "David Libre", "Frank Ruhl Libre", Georgia, serif;
+    --ui: "Heebo", "Assistant", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--wine);
+    color: var(--ivory);
+    font-family: var(--body);
+    -webkit-font-smoothing: antialiased;
+  }
+  .page {
+    position: relative;
+    min-height: 100%;
+    overflow-x: hidden;
+    background:
+      radial-gradient(120% 60% at 50% -10%, #4A1C31 0%, transparent 60%),
+      radial-gradient(80% 40% at 50% 110%, #3A1526 0%, transparent 60%),
+      var(--wine);
+  }
+  #dust {
+    position: fixed; inset: 0; width: 100%; height: 100%;
+    pointer-events: none; z-index: 0;
+  }
+  .wrap {
+    position: relative; z-index: 1;
+    max-width: 42rem;
+    margin: 0 auto;
+    padding: 3.5rem 1.5rem 5rem;
+  }
+
+  /* ---------- hero ---------- */
+  .hero { text-align: center; }
+  .eyebrow {
+    font-family: var(--ui);
+    font-weight: 300;
+    font-size: .85rem;
+    letter-spacing: .28em;
+    color: var(--gold);
+    margin: 0 0 1.2rem;
+  }
+  h1 {
+    font-family: var(--display);
+    font-weight: 900;
+    font-size: clamp(3.2rem, 11vw, 5.6rem);
+    line-height: .95;
+    margin: 0;
+    color: var(--honey);
+    text-wrap: balance;
+    text-shadow: 0 0 40px rgba(246,216,136,.18);
+  }
+  h1 small {
+    display: block;
+    font-weight: 300;
+    font-size: .38em;
+    letter-spacing: .04em;
+    color: var(--ivory);
+    margin-top: .9rem;
+  }
+  .lede {
+    max-width: 30rem;
+    margin: 1.6rem auto 0;
+    font-size: 1.25rem;
+    line-height: 1.7;
+    color: var(--ivory-dim);
+    text-wrap: balance;
+  }
+
+  /* ---------- pomegranate ---------- */
+  .pom-stage {
+    position: relative;
+    width: min(88vw, 26rem);
+    aspect-ratio: 1 / 1.12;
+    margin: 2.8rem auto 0;
+  }
+  .pom-stage svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .seeds { position: absolute; inset: 0; }
+  .seed {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    width: 21%;
+    aspect-ratio: 1 / 1.18;
+    border-radius: 50% 50% 50% 50% / 42% 42% 58% 58%;
+    background:
+      radial-gradient(60% 45% at 35% 28%, rgba(255,255,255,.55) 0%, rgba(255,255,255,0) 60%),
+      radial-gradient(90% 90% at 50% 70%, var(--pom-light) 0%, var(--pom) 45%, var(--pom-deep) 100%);
+    box-shadow:
+      inset 0 -6px 10px rgba(80,10,25,.45),
+      0 6px 14px rgba(0,0,0,.35);
+    display: grid; place-items: center;
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: clamp(.8rem, 3.2vw, 1.05rem);
+    color: #FFF3E6;
+    text-shadow: 0 1px 2px rgba(80,10,25,.7);
+    border: 0; padding: 0; cursor: pointer;
+    transition: transform .35s cubic-bezier(.2,.9,.3,1.4), filter .35s;
+    animation: breathe 6s ease-in-out infinite;
+    animation-delay: var(--d, 0s);
+  }
+  .seed.small {
+    width: 9%;
+    pointer-events: none;
+    opacity: .85;
+  }
+  .seed:hover, .seed:focus-visible {
+    transform: translate(-50%, -50%) scale(1.14) rotate(-4deg);
+    filter: brightness(1.12);
+    outline: none;
+    z-index: 2;
+  }
+  .seed:focus-visible { box-shadow: 0 0 0 3px var(--honey), 0 6px 14px rgba(0,0,0,.35); }
+  .seed.pop { animation: pop .7s cubic-bezier(.2,.9,.3,1.3); }
+  @keyframes breathe {
+    0%, 100% { filter: brightness(1); }
+    50% { filter: brightness(1.08); }
+  }
+  @keyframes pop {
+    0%   { transform: translate(-50%,-50%) scale(1); }
+    40%  { transform: translate(-50%,-50%) scale(1.28) rotate(6deg); }
+    100% { transform: translate(-50%,-50%) scale(1); }
+  }
+  .seed.lit { box-shadow: 0 0 0 3px var(--honey), 0 0 22px rgba(246,216,136,.55), 0 6px 14px rgba(0,0,0,.35); }
+  .gift {
+    margin: 1.6rem auto 0;
+    max-width: 30rem;
+    padding: 1.4rem 1.6rem 1.5rem;
+    border: 1px solid var(--rule);
+    border-radius: 1.2rem 1.2rem 1.2rem 1.2rem / 1.6rem 1.6rem 1rem 1rem;
+    background: linear-gradient(180deg, rgba(246,216,136,.07), rgba(246,216,136,.02));
+    text-align: start;
+    animation: rise .5s ease-out;
+  }
+  .gift-name {
+    font-family: var(--display);
+    font-weight: 900;
+    font-size: 1.7rem;
+    color: var(--honey);
+    margin: 0 0 .5rem;
+  }
+  .gift-text {
+    margin: 0;
+    font-size: 1.25rem;
+    line-height: 1.75;
+  }
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: none; }
+  }
+  .caption {
+    font-family: var(--ui);
+    font-weight: 300;
+    font-size: .9rem;
+    color: var(--ivory-dim);
+    text-align: center;
+    margin: 1.4rem 0 0;
+    letter-spacing: .04em;
+  }
+
+  /* ---------- blessings ---------- */
+  .blessings {
+    margin-top: 5rem;
+    display: grid;
+    gap: 3.6rem;
+  }
+  .blessing {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0 1.4rem;
+    align-items: start;
+  }
+  .blessing .word {
+    font-family: var(--display);
+    font-weight: 900;
+    font-size: clamp(2.6rem, 9vw, 3.6rem);
+    line-height: 1;
+    color: var(--gold);
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    text-align: start;
+    padding-inline-start: .35rem;
+    border-inline-end: 1px solid var(--rule);
+    align-self: stretch;
+    padding-block: .4rem;
+    letter-spacing: .04em;
+  }
+  .blessing .text {
+    padding-top: .3rem;
+  }
+  .blessing .yehi {
+    font-family: var(--body);
+    font-weight: 500;
+    font-size: 1rem;
+    color: var(--honey);
+    margin: 0 0 .7rem;
+    opacity: .9;
+  }
+  .blessing p {
+    margin: 0;
+    font-size: 1.32rem;
+    line-height: 1.75;
+    max-width: 30rem;
+  }
+  .blessing p + p { margin-top: .8rem; }
+
+  /* ---------- letter ---------- */
+  .letter {
+    margin-top: 5.5rem;
+    padding-top: 3rem;
+    border-top: 1px solid var(--rule);
+    position: relative;
+  }
+  .letter::before {
+    content: "";
+    position: absolute; top: -1px; right: 50%; transform: translateX(50%);
+    width: 5.5rem; height: 2px; background: var(--gold);
+    box-shadow: 0 0 16px rgba(246,216,136,.5);
+  }
+  .letter p {
+    font-size: 1.3rem;
+    line-height: 1.8;
+    margin: 0 0 1rem;
+    max-width: 32rem;
+  }
+  .sign {
+    margin-top: 2.2rem;
+    font-family: var(--display);
+    font-weight: 500;
+    font-size: 1.5rem;
+    color: var(--honey);
+  }
+  .sign span {
+    display: block;
+    font-family: var(--ui);
+    font-weight: 300;
+    font-size: .85rem;
+    letter-spacing: .12em;
+    color: var(--ivory-dim);
+    margin-top: .4rem;
+  }
+
+  /* ---------- footer ---------- */
+  footer {
+    margin-top: 5rem;
+    text-align: center;
+    font-family: var(--display);
+    font-weight: 300;
+    font-size: 1.1rem;
+    color: var(--ivory-dim);
+    letter-spacing: .06em;
+  }
+  footer b { color: var(--gold); font-weight: 800; }
+
+  @media (max-width: 480px) {
+    .blessing { grid-template-columns: 1fr; gap: .6rem; }
+    .blessing .word {
+      writing-mode: horizontal-tb;
+      transform: none;
+      border-inline-end: 0;
+      border-bottom: 1px solid var(--rule);
+      padding: 0 0 .4rem;
+      align-self: auto;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .seed, .seed.pop { animation: none; transition: none; }
+    #dust { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page" dir="rtl" lang="he">
+  <canvas id="dust" aria-hidden="true"></canvas>
+  <div class="wrap">
+
+    <header class="hero">
+      <p class="eyebrow">ערב ראש השנה · תשפ״ז</p>
+      <h1>שנה טובה<br>ומתוקה<small>למשפחת בוטמן, כולה</small></h1>
+      <p class="lede">רימון אחד. שמונה גרעינים. וברכה אחת לשנה שמתחילה מחר בערב: שתהיה שנה של שלום, של שפע, של בריאות ושל אהבה.</p>
+
+      <div class="pom-stage" aria-label="רימון ובו שמונה גרעינים, אחד לכל בן משפחה">
+        <svg viewBox="0 0 200 224" aria-hidden="true">
+          <defs>
+            <radialGradient id="skin" cx="38%" cy="30%" r="80%">
+              <stop offset="0" stop-color="#7A1E2E"/>
+              <stop offset=".55" stop-color="#5A1524"/>
+              <stop offset="1" stop-color="#3B0E1A"/>
+            </radialGradient>
+            <radialGradient id="pith" cx="50%" cy="50%" r="55%">
+              <stop offset="0" stop-color="#F1D9BE" stop-opacity=".35"/>
+              <stop offset="1" stop-color="#F1D9BE" stop-opacity=".06"/>
+            </radialGradient>
+            <linearGradient id="crown" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#8E2A3C"/>
+              <stop offset="1" stop-color="#4C1220"/>
+            </linearGradient>
+          </defs>
+          <!-- crown -->
+          <path d="M78 30 L86 8 L96 24 L100 4 L104 24 L114 8 L122 30 Z" fill="url(#crown)" stroke="#E0B255" stroke-opacity=".35" stroke-width="1"/>
+          <!-- body -->
+          <circle cx="100" cy="122" r="96" fill="url(#skin)" stroke="#E0B255" stroke-opacity=".35" stroke-width="1.2"/>
+          <!-- inner membrane -->
+          <circle cx="100" cy="122" r="82" fill="url(#pith)"/>
+          <g stroke="#F1D9BE" stroke-opacity=".12" stroke-width="1" fill="none">
+            <path d="M100 40 L100 204"/>
+            <path d="M29 80 L171 164"/>
+            <path d="M171 80 L29 164"/>
+          </g>
+        </svg>
+        <div class="seeds" id="seeds"></div>
+      </div>
+      <p class="caption">לחצו על גרעין. לכל אחד יש ברכה משלו.</p>
+      <div class="gift" id="gift" hidden aria-live="polite">
+        <p class="gift-name" id="giftName"></p>
+        <p class="gift-text" id="giftText"></p>
+      </div>
+    </header>
+
+    <section class="blessings" aria-label="ארבע ברכות">
+      <article class="blessing">
+        <div class="word">שלום</div>
+        <div class="text">
+          <p class="yehi">וּפְרֹשׂ עָלֵינוּ סֻכַּת שְׁלוֹמֶךָ</p>
+          <p>שתהיה שנה של שקט. שקט בארץ, שקט בבית, ושקט בלב.</p>
+          <p>שנשב יחד ליד שולחן אחד, וכל אחד יהיה בו בדיוק מי שהוא. שהוויכוחים יהיו קטנים והצחוק גדול.</p>
+        </div>
+      </article>
+
+      <article class="blessing">
+        <div class="word">שפע</div>
+        <div class="text">
+          <p class="yehi">שֶׁיִּרְבּוּ זְכֻיּוֹתֵינוּ כְּרִמּוֹן</p>
+          <p>שיהיה מספיק, ואפילו קצת יותר. שהמקרר יהיה מלא, שהעבודה תהיה טובה, ושהידיים יהיו עסוקות בדברים ששווה לעשות.</p>
+          <p>שנדע גם לתת, כי זה הסימן הכי בטוח שיש.</p>
+        </div>
+      </article>
+
+      <article class="blessing">
+        <div class="word">בריאות</div>
+        <div class="text">
+          <p class="yehi">שֶׁתְּחַדֵּשׁ עָלֵינוּ שָׁנָה טוֹבָה וּמְתוּקָה</p>
+          <p>שהגוף יהיה חזק והראש צלול. שנישן טוב, נאכל טוב, ונזכור לנשום.</p>
+          <p>שכל בדיקה תחזור בסדר, ושהדבר הכי מדאיג השנה יהיה איפה לטייל בחופש.</p>
+        </div>
+      </article>
+
+      <article class="blessing">
+        <div class="word">אהבה</div>
+        <div class="text">
+          <p class="yehi">זָכַרְתִּי לָךְ חֶסֶד נְעוּרַיִךְ, אַהֲבַת כְּלוּלֹתָיִךְ</p>
+          <p>שנאהב בקול, ולא רק בלב. שנתקשר סתם ככה, באמצע השבוע, בלי סיבה.</p>
+          <p>שנריב קצת, נסלח מהר, ונחזור. שהאהבה תהיה הדבר הכי פשוט בבית.</p>
+        </div>
+      </article>
+    </section>
+
+    <section class="letter">
+      <p>אוהב אתכם.</p>
+      <p>שנה טובה.</p>
+      <div class="sign">אחיה<span>דימונה · ערב ראש השנה תשפ״ז</span></div>
+    </section>
+
+    <footer>תכלה שנה וקללותיה · <b>תחל שנה וברכותיה</b></footer>
+  </div>
+</div>
+
+<script>
+  // ----- seeds: eight family members, plus small filler seeds -----
+  const family = [
+    { name: "אמא",   x: 50, y: 37,
+      bless: "שתהיה לך שנה חצודה. שגם אותך יפנקו לפנק לפנק, שהמקרר יתמלא בלי שתצטרכי לצאת לקניות, ושכל ויכוח בקבוצה ייגמר במילה שלך: משל." },
+    { name: "אבא",   x: 29, y: 50,
+      bless: "שתהיה שנה שבה כולם עונים למפקד בזמן, שותים מים בלי תזכורות, והסנדלים מחזיקים עוד חורף. מזל טוב, בריאות ואושר, ובלי נקודה בסוף" },
+    { name: "שיר",   x: 71, y: 50,
+      bless: "שתהיה שנה טוווובבבבה. שהדוקטורט יתקדם, שכל ארוחה תוכרז בזמן, ושהרובוטים, כולל זה שעזר לכתוב את הדף, ימשיכו להתנהג יפה. בוטמנים בלי ג', לנצח." },
+    { name: "אחיה",  x: 50, y: 60,
+      bless: "בהצלחה לי. שתהיה שנה של שקט בדימונה, של תלמידים שמקשיבים לפחות בחצי מהשיעור. שיהיה לי בית שאני אוהב, עבודה טובה, שפע חומרי, וחברים." },
+    { name: "מאמי",  x: 23, y: 72,
+      bless: "שתהיה שנה של שזיפים בחדר האוכל. שמישהו אחר ישטוף את הכלים, שחידות מוצאי שבת ימשיכו, ושתמיד תוכל לענות למפקד: הנני." },
+    { name: "טל",    x: 77, y: 72,
+      bless: "שתהיה שנה שבה שומרים לך, תמיד. שהטיסות יהיו בשלוש מאות שקל, שהספה תישאר שווה יותר ממיקרוסופט, ושתצא צודק גם בלי לחפש למה. אחי." },
+    { name: "נתנאל", x: 37, y: 86,
+      bless: "שתהיה שנה שבה אתה קם בזמן בלי שאף אחד בודק, אבל שכולם יבדקו בכל זאת. שהחבילות יגיעו מהר, שהגיליון של האוטו יחזיק, ושהתשובה לכל שאלה תהיה טודו בום." },
+    { name: "הלל",   x: 63, y: 86,
+      bless: "שתהיה שנה של סביר ומעלה. שתישארי הכי מתוקה בלי מתחרים, שהטלוויזיה תישאר על ווליום שלוש, ושכל ניסיון ראשון יצליח, כרגיל." },
+  ];
+  const gift = document.getElementById("gift");
+  const giftName = document.getElementById("giftName");
+  const giftText = document.getElementById("giftText");
+  function showGift(m, el) {
+    document.querySelectorAll(".seed.lit").forEach(x => x.classList.remove("lit"));
+    el.classList.add("lit");
+    giftName.textContent = m.name;
+    giftText.textContent = m.bless;
+    gift.hidden = false;
+    gift.style.animation = "none"; void gift.offsetWidth; gift.style.animation = "";
+    gift.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  }
+  const fillers = [
+    [50,22],[36,30],[64,30],[24,38],[76,38],[40,48],[60,48],
+    [35,64],[65,64],[50,75],[50,92],[26,88],[74,88],[43,98],[57,98],[16,60],[84,60]
+  ];
+  const stage = document.getElementById("seeds");
+  fillers.forEach(([x,y], i) => {
+    const s = document.createElement("span");
+    s.className = "seed small";
+    s.style.left = x + "%"; s.style.top = y + "%";
+    s.style.setProperty("--d", (i * .37 % 6) + "s");
+    stage.appendChild(s);
+  });
+  family.forEach((m, i) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "seed";
+    b.textContent = m.name;
+    b.style.left = m.x + "%"; b.style.top = m.y + "%";
+    b.style.setProperty("--d", (i * .8) + "s");
+    b.setAttribute("aria-label", "ברכה ל" + m.name);
+    b.addEventListener("click", () => {
+      b.classList.remove("pop"); void b.offsetWidth; b.classList.add("pop");
+      burst(b);
+      showGift(m, b);
+    });
+    stage.appendChild(b);
+  });
+
+  // ----- honey dust: slow golden motes, plus a burst when a seed is tapped -----
+  const cv = document.getElementById("dust");
+  const ctx = cv.getContext("2d");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let W, H, motes = [];
+  function size() {
+    W = cv.width = innerWidth * devicePixelRatio;
+    H = cv.height = innerHeight * devicePixelRatio;
+  }
+  size(); addEventListener("resize", size);
+  function mote(x, y, burstMode) {
+    const a = Math.random() * Math.PI * 2;
+    const sp = burstMode ? (1.5 + Math.random() * 3) : (.05 + Math.random() * .15);
+    return {
+      x: x ?? Math.random() * W, y: y ?? Math.random() * H,
+      vx: Math.cos(a) * sp * devicePixelRatio, vy: (burstMode ? Math.sin(a) * sp : -(.15 + Math.random() * .25)) * devicePixelRatio,
+      r: (burstMode ? 1.2 + Math.random() * 2.2 : .6 + Math.random() * 1.4) * devicePixelRatio,
+      life: burstMode ? 1 : Infinity, decay: .008 + Math.random() * .012,
+      tw: Math.random() * Math.PI * 2
+    };
+  }
+  for (let i = 0; i < 70; i++) motes.push(mote());
+  function burst(el) {
+    if (reduce) return;
+    const r = el.getBoundingClientRect();
+    const cx = (r.left + r.width / 2) * devicePixelRatio;
+    const cy = (r.top + r.height / 2) * devicePixelRatio;
+    for (let i = 0; i < 26; i++) motes.push(mote(cx, cy, true));
+  }
+  function frame(t) {
+    ctx.clearRect(0, 0, W, H);
+    for (let i = motes.length - 1; i >= 0; i--) {
+      const m = motes[i];
+      m.x += m.vx; m.y += m.vy;
+      if (m.life !== Infinity) { m.life -= m.decay; m.vy += .02 * devicePixelRatio; if (m.life <= 0) { motes.splice(i, 1); continue; } }
+      else { if (m.y < -10) { m.y = H + 10; m.x = Math.random() * W; } if (m.x < -10) m.x = W + 10; if (m.x > W + 10) m.x = -10; }
+      const tw = .45 + .55 * Math.sin(t / 900 + m.tw);
+      const alpha = (m.life === Infinity ? .45 : m.life) * tw;
+      ctx.beginPath();
+      ctx.fillStyle = `rgba(246,216,136,${alpha})`;
+      ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    requestAnimationFrame(frame);
+  }
+  if (!reduce) requestAnimationFrame(frame);
+  else { ctx.clearRect(0,0,W,H); }
+</script>
+</body>
+</html>

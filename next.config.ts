@@ -7,7 +7,11 @@ const nextConfig: NextConfig = {
   },
   async rewrites() {
     // אמא's birthday game: a static file in /public served at a clean path.
-    return [{ source: "/ima", destination: "/ima.html" }];
+    return [
+      { source: "/ima", destination: "/ima.html" },
+      // Rosh Hashanah 5787 family greeting, same pattern.
+      { source: "/shana", destination: "/shana.html" },
+    ];
   },
 };
 
