@@ -27,15 +27,15 @@ const projects: Project[] = [
     caseStudy: [
       {
         label: "Problem",
-        text: "Researchers need rigorous statistics with defensible write-ups. An LLM on its own can't be trusted to compute, or even transcribe, a number.",
+        text: "Researchers need rigorous statistics with defensible write-ups. An LLM on its own can't be trusted to compute a number.",
       },
       {
         label: "Built",
-        text: "A seven-agent Claude pipeline (ingest → explore → analyze → report → deliver) around a sealed statistics engine: the model plans the analysis but never computes anything. Every number comes from a registry of validated Python functions, is provenance-stamped, and is re-verified in the final report. An independent model critiques each analysis plan before it runs; delivery is fail-closed behind human approval gates. Output: Hebrew RTL Word, interactive HTML, and PDF reports.",
+        text: "A multi-agent Claude pipeline around a sealed statistics engine: the model plans and explains the analysis but never computes. Every number comes from validated Python functions and is re-verified in the final report. Output: Hebrew RTL Word, HTML, and PDF.",
       },
       {
         label: "Result",
-        text: "Real clients, real reports, paid work: graduate students to academic institutions, Herzog College among them. 30+ supported tests, from t-tests to SEM and multilevel models.",
+        text: "Paying clients, from graduate students to academic institutions, Herzog College among them. 30+ supported tests, from t-tests to SEM.",
       },
     ],
     stack:
@@ -47,14 +47,14 @@ const projects: Project[] = [
   {
     name: "HIT · AI Persona Research",
     meta: "Consulting · 2025",
-    body: "A Hebrew NLP pipeline for an academic study of youth sport dropout in Israel, built at Holon Institute of Technology. Synthetic personas, each defined by demographic factors (age, ethnicity, region, sport, training schedule, dropout reason), generate first-person Hebrew testimonials at scale, feeding a quantitative analysis of why Israeli teenagers leave organized sport. Built end to end: prompt engineering, generation, and output formatting for the research team's downstream pipeline.",
+    body: "A Hebrew NLP pipeline for an academic study of youth sport dropout in Israel, at Holon Institute of Technology. Synthetic personas generate first-person Hebrew testimonials at scale for the research team's quantitative analysis. Built end to end.",
     stack: "Python · Hebrew NLP · LLM APIs · persona design",
     Visual: HITVisual,
   },
   {
     name: "2L",
     meta: "Personal project · ongoing",
-    body: "A two-level agent orchestration system that breaks a vision into iterations and runs each through a pipeline of specialized agents (explorer, planner, builder, integrator, validator, healer), with a real-time observability dashboard.",
+    body: "A two-level agent orchestration system: it breaks a vision into iterations and runs each through a pipeline of specialized agents, with a live observability dashboard.",
     stack: "Claude Code agents · Bash · Python · JSONL event log · HTML dashboard",
     href: "https://github.com/Ahiya1/2L",
     hrefLabel: "github.com/Ahiya1/2L",
@@ -63,7 +63,7 @@ const projects: Project[] = [
   {
     name: "SelahOS",
     meta: "Personal · built, deployed, in daily use",
-    body: "A personal instrument panel for the ground layer of life: the daily rhythm of sleep, food, medication, hygiene, movement. No coaching, no streaks, no nudging. Concretely: the whole day is one mobile screen of tappable three-state circles; marking an anchor blooms the time it was met, then fades back to ground. Daily use takes under a minute.",
+    body: "A personal instrument panel for the ground layer of life: sleep, food, medication, movement. One mobile screen of tappable circles, no coaching, no streaks. Daily use takes under a minute.",
     stack: "Next.js 15 · React 19 · Supabase (Postgres, RLS, magic-link auth) · Tailwind · Vitest",
     Visual: SelahOSVisual,
   },

@@ -83,32 +83,33 @@ export default function Home() {
           between the work and the people it&rsquo;s for.
         </p>
         <p className="lift lift-4 mt-5 text-[17px] leading-[1.6] text-[var(--color-ink)] sm:text-lg">
-          In plain terms: I build production AI systems for research, analysis,
-          and automation, and I ship them end to end, from intake to delivery.
+          I build production AI systems and ship them end to end. I also teach
+          people to build them.
         </p>
         <p className="lift lift-4 mt-6 font-mono text-xs uppercase tracking-[0.18em] text-[var(--color-muted)]">
-          AI Engineer · Founder · Independent Builder
+          AI &amp; Software Engineer · Founder, StatViz · Instructor
         </p>
 
         <div className="lift lift-5 mt-12 space-y-5 text-[15.5px] leading-[1.75] text-[var(--color-ink-soft)] sm:text-base">
           <p>
-            I founded <span className="text-[var(--color-ink)]">StatViz</span>,
-            an AI-augmented analysis platform serving academic institutions in
-            Israel, Herzog College among them.
-          </p>
-          <p>
-            Before StatViz,{" "}
+            Founder of <span className="text-[var(--color-ink)]">StatViz</span>,
+            an AI statistical analysis service for academic institutions in
+            Israel, Herzog College among them. Before that,{" "}
             <span className="text-[var(--color-ink)]">
               software engineer in Unit 8200
             </span>
-            , and a BSc in Computer Science, AI focus, from the Open University
-            of Israel.
+            ; BSc in Computer Science, AI focus, Open University of Israel.
+          </p>
+          <p>
+            Teaching, in parallel: AI for Developers with Cursor / Claude Code
+            workshops at Elevation, and math and computer science at a high
+            school in Dimona.
           </p>
           <p>
             Day to day:{" "}
             <span className="font-mono text-[13.5px] text-[var(--color-ink)]">
-              Python · TypeScript · Next.js / React · FastAPI · PostgreSQL ·
-              Docker · Claude and OpenAI APIs
+              Python · TypeScript · Next.js · FastAPI · PostgreSQL · Claude Code ·
+              Anthropic and OpenAI APIs
             </span>
             .
           </p>
@@ -151,8 +152,8 @@ export default function Home() {
               <ShipGlyph />
             </div>
             <p className="mt-2 text-[15.5px] leading-[1.75] text-[var(--color-ink-soft)] sm:text-base">
-              Agent pipelines, LLM workflows, and the evaluation and plumbing
-              that keep them reliable once real users depend on them.
+              Agent pipelines and LLM workflows, with the evaluation and
+              plumbing that keep them reliable in production.
             </p>
           </li>
           <li className="spine pl-8" style={{ "--spine-delay": "2.4s" } as React.CSSProperties}>
@@ -164,8 +165,7 @@ export default function Home() {
             </div>
             <p className="mt-2 text-[15.5px] leading-[1.75] text-[var(--color-ink-soft)] sm:text-base">
               Intake, processing, reporting, delivery: the systems that turn a
-              manual service into a product. StatViz is this, running as a
-              business.
+              manual service into a product.
             </p>
           </li>
           <li className="spine pl-8" style={{ "--spine-delay": "4s" } as React.CSSProperties}>
@@ -176,8 +176,8 @@ export default function Home() {
               <ResearchGlyph />
             </div>
             <p className="mt-2 text-[15.5px] leading-[1.75] text-[var(--color-ink-soft)] sm:text-base">
-              Data pipelines, statistical analysis, Hebrew NLP. Work that has
-              to be defensible, not just plausible.
+              Data pipelines, statistical analysis, Hebrew NLP. Defensible, not
+              just plausible.
             </p>
           </li>
         </ul>
@@ -194,8 +194,8 @@ export default function Home() {
           If the work is unclear but important, write.
         </p>
         <p className="mt-4 text-[15.5px] leading-[1.75] text-[var(--color-ink-soft)] sm:text-base">
-          Open to full-time roles and contract work in applied AI, AI tooling,
-          automation, backend, and research engineering. Email is fastest.
+          Open to full-time and contract work in applied AI, automation, and
+          research engineering, and to workshops. Email is fastest.
         </p>
         <div className="mt-7">
           <a className="btn" href="mailto:ahiya.butman@gmail.com">
@@ -255,7 +255,7 @@ export default function Home() {
       </section>
 
       <footer className="mt-28 font-mono text-[11px] uppercase tracking-[0.18em] text-[var(--color-muted)]">
-        Haifa · Israel
+        Dimona · Israel
       </footer>
     </main>
   );

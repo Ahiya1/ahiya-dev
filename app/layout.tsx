@@ -34,23 +34,23 @@ const assistant = Assistant({
 });
 
 export const metadata: Metadata = {
-  title: "Ahiya Butman · AI Engineer, Founder, Independent Builder",
+  title: "Ahiya Butman · AI & Software Engineer",
   description:
-    "AI engineer and founder of StatViz. I build production AI systems for research, analysis, and automation, end to end, out of Israel. Former software engineer, Unit 8200.",
+    "AI & software engineer, founder of StatViz, instructor. I build production AI systems end to end and teach people to build them. Dimona, Israel. Former software engineer, Unit 8200.",
   metadataBase: new URL("https://ahiya.dev"),
   openGraph: {
-    title: "Ahiya Butman · AI Engineer, Founder, Independent Builder",
+    title: "Ahiya Butman · AI & Software Engineer",
     description:
-      "AI engineer and founder of StatViz. I build production AI systems for research, analysis, and automation, end to end, out of Israel. Former software engineer, Unit 8200.",
+      "AI & software engineer, founder of StatViz, instructor. I build production AI systems end to end and teach people to build them. Dimona, Israel. Former software engineer, Unit 8200.",
     type: "website",
     url: "https://ahiya.dev",
     siteName: "ahiya.dev",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Ahiya Butman · AI Engineer, Founder, Independent Builder",
+    title: "Ahiya Butman · AI & Software Engineer",
     description:
-      "AI engineer and founder of StatViz. I build production AI systems for research, analysis, and automation, end to end, out of Israel.",
+      "AI & software engineer, founder of StatViz, instructor. I build production AI systems end to end and teach people to build them. Dimona, Israel.",
   },
 };
 
