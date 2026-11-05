@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>מילוי מקום, הדגמה</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f4ef; --card:#fff; --ink:#1e2a2f; --muted:#6b7478; --line:#e3dfd6;
+  --accent:#1f7a5c; --accent-ink:#fff; --soft:#e8f3ee; --hl:#fff3c4; --hl-ink:#5a4500;
+  --xl-head:#eef0ec; --wa:#25d366;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#14191b; --card:#1d2427; --ink:#e8ecec; --muted:#9aa4a7; --line:#2d373a;
+    --accent:#3fb489; --accent-ink:#0d1a15; --soft:#1c3129; --hl:#4a3f12; --hl-ink:#ffe28a;
+    --xl-head:#252e31;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Assistant,system-ui,sans-serif;font-size:17px;line-height:1.55}
+main{max-width:720px;margin:0 auto;padding:28px 16px 80px}
+.kicker{color:var(--accent);font-weight:700;font-size:15px;letter-spacing:.02em}
+h1{font-size:30px;line-height:1.2;margin:4px 0 8px}
+.lead{color:var(--muted);margin:0 0 28px}
+.step{display:flex;gap:12px;align-items:flex-start;margin:34px 0 12px}
+.num{flex:0 0 32px;height:32px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-weight:800}
+.step h2{font-size:21px;margin:2px 0 2px}
+.step p{margin:0;color:var(--muted);font-size:16px}
+
+.sheet{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.sheet .fname{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--line);font-size:15px;color:var(--muted)}
+.xl{width:36px;height:20px;border-radius:4px;background:#1d6f42;color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center;direction:ltr}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;text-align:center}
+th,td{border:1px solid var(--line);padding:6px 4px}
+thead th{background:var(--xl-head);font-weight:700}
+td.l{font-weight:700;background:var(--xl-head);width:38px}
+td.mark{background:var(--hl);color:var(--hl-ink);font-weight:700;transition:background .3s}
+.title-row th{font-size:16px;background:var(--card)}
+
+.go{display:flex;justify-content:center;margin:18px 0 0}
+button.big{background:var(--accent);color:var(--accent-ink);border:0;border-radius:12px;padding:13px 26px;font:inherit;font-weight:700;font-size:18px;cursor:pointer}
+button.big:disabled{opacity:.6;cursor:default}
+
+#result{display:none}
+#result.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px;opacity:0;transform:translateY(8px);transition:.35s}
+.card.in{opacity:1;transform:none}
+.card.sent{border-color:var(--accent)}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.name{font-weight:800;font-size:19px;flex:1 1 auto}
+.why{color:var(--muted);font-size:14px}
+.bubble{background:var(--soft);border-radius:12px 12px 12px 2px;padding:10px 12px;margin:10px 0;white-space:pre-line}
+a.send{display:inline-flex;align-items:center;gap:8px;background:var(--wa);color:#08361c;text-decoration:none;border-radius:10px;padding:10px 16px;font-weight:700}
+.done{color:var(--accent);font-weight:700;font-size:15px;display:none}
+.card.sent .done{display:inline}
+.nophone{color:var(--muted);font-size:14px}
+
+.full{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-top:36px}
+.full h2{font-size:20px;margin:0 0 8px}
+.full ul{margin:0;padding-inline-start:20px}
+.full li{margin-bottom:6px}
+.sig{margin-top:28px;color:var(--muted)}
+</style>
+</head>
+<body>
+<main>
+  <div class="kicker">הדגמה ללינור</div>
+  <h1>הודעות מילוי מקום, בלחיצה</h1>
+  <p class="lead">במקום לעבור על הקובץ, לחפש כל מורה ולנסח לו הודעה, הכלי קורא את קובץ ההיעדרויות ומכין לכל מורה את ההודעה שלו. נשאר רק ללחוץ "שליחה".</p>
+
+  <div class="step"><div class="num">1</div><div><h2>מעלים את הקובץ של אמילי</h2><p>אותו אקסל שמגיע אלייך כל יום, בלי לשנות בו כלום. זו דוגמה קטנה:</p></div></div>
+
+  <div class="sheet">
+    <div class="fname"><span class="xl">XLSX</span>היעדרויות ליום ראשון 8/11/26 (דוגמה)</div>
+    <div class="scroll">
+      <table>
+        <thead>
+          <tr class="title-row"><th colspan="7">היעדרויות מורים ליום ראשון, 8/11/26</th></tr>
+          <tr><th rowspan="2">שיעור</th><th colspan="2">מורה א'</th><th colspan="2">מורה ב'</th><th colspan="2">מורה ג'</th></tr>
+          <tr><th>כיתה</th><th>מ"מ</th><th>כיתה</th><th>מ"מ</th><th>כיתה</th><th>מ"מ</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="l">1</td><td></td><td></td><td>ט'/3,4</td><td>יפוזרו</td><td></td><td></td></tr>
+          <tr><td class="l">2</td><td></td><td></td><td>ט'/3,4</td><td>יפוזרו</td><td>ז'/2</td><td>הביתה</td></tr>
+          <tr><td class="l">3</td><td>ח'/5</td><td class="m" data-who="linor">לינור</td><td></td><td></td><td></td><td></td></tr>
+          <tr><td class="l">4</td><td>ח'/5</td><td class="m" data-who="linor">לינור</td><td></td><td></td><td></td><td></td></tr>
+          <tr><td class="l">5</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td class="l">6</td><td></td><td></td><td>ט'/1</td><td class="m" data-who="eyal">אייל</td><td></td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="go"><button class="big" id="go">הכנת ההודעות</button></div>
+
+  <section id="result">
+    <div class="step"><div class="num">2</div><div><h2>כל מורה מקבל הודעה מוכנה</h2><p>הכלי מצא מי ממלא מקום, איחד שעות רצופות, ודילג על "יפוזרו" ו"הביתה". אפשר לשנות כל הודעה לפני השליחה.</p></div></div>
+
+    <div class="card" data-k="linor">
+      <div class="row"><span class="name">לינור</span><span class="done">✓ נשלח</span></div>
+      <div class="why">במקום: מורה א'</div>
+      <div class="bubble">לינור, מחר מילוי מקום שעות 3-4 בכיתה ח5🙏🏻</div>
+      <a class="send" target="_blank" rel="noopener">שליחה בוואטסאפ</a>
+    </div>
+    <div class="card" data-k="eyal">
+      <div class="row"><span class="name">אייל</span><span class="done">✓ נשלח</span></div>
+      <div class="why">במקום: מורה ב'</div>
+      <div class="bubble">אייל, מחר מילוי מקום שעה 6 בכיתה ט1🙏🏻</div>
+      <a class="send" target="_blank" rel="noopener">שליחה בוואטסאפ</a>
+    </div>
+
+    <div class="step"><div class="num">3</div><div><h2>לוחצים ושולחים</h2><p>וואטסאפ נפתח ישר בצ'אט של המורה, עם ההודעה כבר כתובה. לוחצים שליחה וחוזרים לכאן לבא בתור. נסי עכשיו: שלחי לעצמך ולאייל.</p></div></div>
+  </section>
+
+  <div class="full">
+    <h2>בכלי המלא</h2>
+    <ul>
+      <li>עובד על הקובץ האמיתי של כל יום, עם כל המורים.</li>
+      <li>אלפון המורים שמור, כך שכל כפתור פותח ישר את המורה הנכון.</li>
+      <li>סינון לחטיבה בלבד (ז-ט), או כל השכבות.</li>
+      <li>מסמן אם מורה שובץ פעמיים באותה שעה, כדי שתבדקי.</li>
+      <li>מציג את ההערות מתחתית הקובץ (יום שדה, הקדמות וכו').</li>
+      <li>רואים מה כבר נשלח ומה עוד לא.</li>
+    </ul>
+  </div>
+
+  <p class="sig">אחיה</p>
+</main>
+
+<script>
+// Phone numbers come from the link hash (#l=...&e=...), never stored on the server.
+const params = new URLSearchParams(location.hash.slice(1));
+const phones = { linor: params.get('l') || '', eyal: params.get('e') || '' };
+
+document.querySelectorAll('.card').forEach(card => {
+  const k = card.dataset.k, a = card.querySelector('a.send');
+  const text = card.querySelector('.bubble').textContent;
+  const p = (phones[k] || '').replace(/\D/g, '');
+  a.href = (p ? 'https://wa.me/' + p : 'https://wa.me/') + '?text=' + encodeURIComponent(text);
+  a.addEventListener('click', () => setTimeout(() => card.classList.add('sent'), 400));
+});
+
+const go = document.getElementById('go');
+go.onclick = () => {
+  go.disabled = true; go.textContent = 'קורא את הקובץ...';
+  const marks = [...document.querySelectorAll('td.m')];
+  marks.forEach((td, i) => setTimeout(() => td.classList.add('mark'), 250 + i * 220));
+  setTimeout(() => {
+    go.parentElement.style.display = 'none';
+    const r = document.getElementById('result'); r.classList.add('on');
+    r.querySelectorAll('.card').forEach((c, i) => setTimeout(() => c.classList.add('in'), 120 + i * 180));
+    r.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, 250 + marks.length * 220 + 300);
+};
+</script>
+</body>
+</html>

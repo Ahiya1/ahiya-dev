@@ -11,8 +11,8 @@ const nextConfig: NextConfig = {
       { source: "/ima", destination: "/ima.html" },
       // Rosh Hashanah 5787 family greeting, same pattern.
       { source: "/shana", destination: "/shana.html" },
-      // Substitution messages tool for Linor (ליהמן), static, parses the Excel in the browser.
-      { source: "/mm", destination: "/mm.html" },
+      // Substitution messages demo for Linor (ליהמן); phone numbers ride in the link hash.
+      { source: "/mm-demo", destination: "/mm-demo.html" },
     ];
   },
 };
