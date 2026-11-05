@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>מילוי מקום</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<style>
+:root{
+  --bg:#f6f4ef; --card:#fff; --ink:#1e2a2f; --muted:#6b7478; --line:#e3dfd6;
+  --accent:#1f7a5c; --accent-ink:#fff; --soft:#e8f3ee; --warn:#a45a12; --warn-soft:#fbf0e4;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#14191b; --card:#1d2427; --ink:#e8ecec; --muted:#9aa4a7; --line:#2d373a;
+    --accent:#3fb489; --accent-ink:#0d1a15; --soft:#1c3129; --warn:#e0a060; --warn-soft:#33281c;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Assistant,system-ui,sans-serif;font-size:17px;line-height:1.5}
+main{max-width:760px;margin:0 auto;padding:24px 16px 80px}
+h1{font-size:28px;margin:0 0 4px}
+.sub{color:var(--muted);margin:0 0 20px}
+.drop{display:block;border:2px dashed var(--line);border-radius:14px;padding:28px 16px;text-align:center;background:var(--card);cursor:pointer;transition:.15s}
+.drop.over,.drop:hover{border-color:var(--accent);background:var(--soft)}
+.drop b{display:block;font-size:19px}
+.drop span{color:var(--muted);font-size:15px}
+input[type=file]{display:none}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:20px 0 8px}
+.bar h2{font-size:21px;margin:0;flex:1 1 auto}
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
+.seg button{border:0;background:none;padding:6px 12px;font:inherit;font-size:15px;color:var(--ink);cursor:pointer}
+.seg button.on{background:var(--accent);color:var(--accent-ink)}
+.count{color:var(--muted);font-size:15px;margin-bottom:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.card.sent{opacity:.55}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.name{font-weight:700;font-size:19px;flex:1 1 auto}
+.phone{font-size:15px;color:var(--muted);direction:ltr}
+.phone.missing{color:var(--warn)}
+textarea{width:100%;margin:10px 0;border:1px solid var(--line);border-radius:10px;padding:10px;font:inherit;background:var(--bg);color:var(--ink);resize:vertical;min-height:64px}
+a.send,button.btn{display:inline-flex;align-items:center;gap:6px;background:var(--accent);color:var(--accent-ink);text-decoration:none;border:0;border-radius:10px;padding:9px 16px;font:inherit;font-weight:600;cursor:pointer}
+button.ghost{background:none;border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:8px 12px;font:inherit;font-size:15px;cursor:pointer}
+.tag{font-size:13px;padding:2px 8px;border-radius:99px;background:var(--soft);color:var(--accent)}
+.tag.warn{background:var(--warn-soft);color:var(--warn)}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:16px}
+summary{cursor:pointer;font-weight:600}
+.notes li{margin-bottom:4px}
+.book textarea{min-height:140px;direction:rtl}
+.hint{color:var(--muted);font-size:14px}
+.empty{color:var(--muted);text-align:center;padding:30px 0}
+.skip{font-size:15px;color:var(--muted)}
+.skip li{margin-bottom:2px}
+</style>
+</head>
+<body>
+<main>
+  <h1>מילוי מקום</h1>
+  <p class="sub">מעלים את קובץ ההיעדרויות, ומקבלים הודעה מוכנה לכל מורה. לוחצים "שליחה" והיא נפתחת בוואטסאפ.</p>
+
+  <label class="drop" id="drop">
+    <b>בחירת קובץ היעדרויות</b>
+    <span>או גרירה של קובץ האקסל לכאן</span>
+    <input type="file" id="file" accept=".xlsx,.xls">
+  </label>
+
+  <div id="out"></div>
+
+  <details class="book" id="bookBox">
+    <summary>אלפון מורים <span class="hint" id="bookCount"></span></summary>
+    <p class="hint">שורה לכל מורה: שם כמו שהוא מופיע בקובץ, ואז טלפון. אפשר להעתיק ישר מאקסל. נשמר רק במכשיר הזה.</p>
+    <textarea id="book" placeholder="לין, 050-1234567&#10;רחל, 052-7654321"></textarea>
+    <button class="btn" id="saveBook">שמירה</button>
+  </details>
+</main>
+
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const clean = v => (v == null ? '' : String(v)).replace(/\s+/g, ' ').trim();
+
+// ---------- phone book ----------
+function store(k, v){ try{ if(v===undefined) return localStorage.getItem(k); localStorage.setItem(k, v);}catch(e){ return null; } }
+function normName(s){ return clean(s).replace(/["'״׳.]/g,'').replace(/\s+/g,' '); }
+function normPhone(p){
+  let d = String(p).replace(/\D/g,'');
+  if (d.startsWith('00')) d = d.slice(2);
+  if (d.startsWith('0')) d = '972' + d.slice(1);
+  return d.length >= 11 ? d : '';
+}
+function parseBook(text){
+  const book = {};
+  for (const line of text.split(/\n/)) {
+    const m = line.match(/^(.*?)[\t,;:]+\s*([+\d][\d\s\-()+]{7,})\s*$/) || line.match(/^(.*?)\s+([+\d][\d\-()+]{8,})\s*$/);
+    if (!m) continue;
+    const n = normName(m[1]), p = normPhone(m[2]);
+    if (n && p) book[n] = p;
+  }
+  return book;
+}
+let book = parseBook(store('mm-book') || '');
+$('#book').value = store('mm-book') || '';
+function updateBookCount(){ const n = Object.keys(book).length; $('#bookCount').textContent = n ? `(${n} מורים)` : '(ריק)'; }
+updateBookCount();
+$('#saveBook').onclick = () => { store('mm-book', $('#book').value); book = parseBook($('#book').value); updateBookCount(); render(); };
+function phoneFor(name){
+  const n = normName(name);
+  if (book[n]) return book[n];
+  // unique first-name / prefix match ("רחל" -> "רחל כהן")
+  const hits = Object.keys(book).filter(k => k.split(' ')[0] === n || k.startsWith(n + ' '));
+  return hits.length === 1 ? book[hits[0]] : '';
+}
+
+// ---------- parsing ----------
+const NOT_A_PERSON = ['יפוזרו','צו איחוד','אין','אין לימודים','לימודים','שיעור','יגיעו','זום','הביתה','מצדה','תגבור','השגחה','לא','מלמדת','לא מלמדת','עפי מערכת','עפ"י מערכת'];
+const DAYS = ['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'];
+
+function parseClass(v){
+  const s = clean(v).replace(/[׳']/g,"'");
+  const m = s.match(/^(יב|יא|י|ט|ח|ז)'?\s*\/?\s*(\d[\d,\-\s]*)$/);
+  if (!m) return null;
+  return { grade: m[1], label: m[1] + m[2].replace(/\s/g,'') };
+}
+
+function parsePeople(v){
+  // "חן/אוריאן", "לין מ"מ", "שבי אלון הקדמה", "אייל/השגחה"
+  const out = [];
+  for (let part of clean(v).split('/')) {
+    part = clean(part);
+    let kind = 'sub';
+    if (/הקדמה$/.test(part)) { kind = 'early'; part = clean(part.replace(/הקדמה$/,'')); }
+    part = clean(part.replace(/מ["״]?מ$/,''));
+    if (!part) continue;
+    if (/\d/.test(part)) continue;                      // "ב10", "יגיעו 10"
+    if (NOT_A_PERSON.includes(part.replace(/[״]/g,'"'))) continue;
+    if (/^(יגיעו|להגיע|ב\d)/.test(part)) continue;
+    out.push({ name: part, kind });
+  }
+  return out;
+}
+
+function parseSheet(rows){
+  const res = { title:'', date:null, dayName:'', items:[], skipped:[], notes:[] };
+  const used = new Set();
+  // title
+  rows.forEach((r, i) => r.forEach(c => {
+    const s = clean(c);
+    if (!res.title && s.includes('היעדרויות')) {
+      res.title = s; used.add(i);
+      const d = s.match(/(\d{1,2})\/(\d{1,2})\/(\d{2,4})/);
+      if (d) { let y = +d[3]; if (y < 100) y += 2000; res.date = new Date(y, +d[2]-1, +d[1]); }
+      const dn = DAYS.find(x => s.includes('יום ' + x)); if (dn) res.dayName = dn;
+    }
+  }));
+  // blocks: a header row has "שיעור" in some column L
+  for (let i = 0; i < rows.length; i++) {
+    const L = rows[i].findIndex(c => clean(c) === 'שיעור');
+    if (L < 0) continue;
+    used.add(i);
+    const namesRow = rows[i-1] || [];
+    used.add(i-1);
+    const width = Math.max(rows[i].length, namesRow.length);
+    const pairs = [];
+    for (let c = L + 1; c < width; c += 2) {
+      const absent = clean([namesRow[c], namesRow[c+1]].map(clean).filter(Boolean).join(' '));
+      pairs.push({ c, absent });
+    }
+    for (let j = i + 1; j < rows.length; j++) {
+      const lesson = parseInt(clean(rows[j][L]), 10);
+      if (!(lesson >= 0 && lesson <= 12) || /[^\d.]/.test(clean(rows[j][L]))) break;
+      used.add(j);
+      for (const p of pairs) {
+        const clsRaw = clean(rows[j][p.c]), subRaw = clean(rows[j][p.c+1]);
+        if (!clsRaw && !subRaw) continue;
+        const cls = parseClass(clsRaw);
+        const people = cls ? parsePeople(subRaw) : [];
+        if (!cls || !people.length) {
+          if (subRaw || clsRaw) res.skipped.push({ lesson, cls: cls ? cls.label : clsRaw, what: subRaw, absent: p.absent });
+          continue;
+        }
+        for (const person of people) res.items.push({ lesson, cls: cls.label, grade: cls.grade, absent: p.absent, ...person });
+      }
+    }
+  }
+  rows.forEach((r, i) => { if (used.has(i)) return; const t = r.map(clean).filter(Boolean).join(' '); if (t) res.notes.push(t); });
+  return res;
+}
+
+// ---------- messages ----------
+let data = null, scope = 'hativa', when = null;
+const sent = new Set(), edited = {};
+
+function dayWord(){
+  if (when === 'today') return 'היום';
+  if (when === 'tomorrow') return 'מחר';
+  return data && data.dayName ? 'ביום ' + data.dayName : 'מחר';
+}
+function defaultWhen(){
+  if (!data || !data.date) return 'tomorrow';
+  const t = new Date(); t.setHours(0,0,0,0);
+  const diff = Math.round((data.date - t) / 864e5);
+  return diff === 0 ? 'today' : diff === 1 ? 'tomorrow' : 'day';
+}
+function lessonsText(list){
+  // merge consecutive lessons in the same class: שעות 3-4 בכיתה ז7
+  const sorted = [...list].sort((a,b) => a.lesson - b.lesson);
+  const groups = [];
+  for (const it of sorted) {
+    const g = groups[groups.length-1];
+    if (g && g.cls === it.cls && it.lesson === g.to + 1) g.to = it.lesson;
+    else if (!(g && g.cls === it.cls && it.lesson === g.to)) groups.push({ cls: it.cls, from: it.lesson, to: it.lesson });
+  }
+  return groups.map(g => (g.from === g.to ? `שעה ${g.from}` : `שעות ${g.from}-${g.to}`) + ` בכיתה ${g.cls}`);
+}
+function buildMessage(name, items){
+  const day = dayWord();
+  const subs = items.filter(i => i.kind === 'sub'), early = items.filter(i => i.kind === 'early');
+  const parts = [];
+  if (subs.length) {
+    const l = lessonsText(subs);
+    parts.push(l.length === 1 ? `${day} מילוי מקום ${l[0]}` : `${day} מילוי מקום:\n` + l.join('\n'));
+  }
+  if (early.length) {
+    const l = lessonsText(early);
+    parts.push(l.length === 1 ? `${subs.length ? 'וגם ' : day + ' '}הקדמת שיעור ${l[0]}` : `${subs.length ? 'וגם ' : day + ' '}הקדמת שיעור:\n` + l.join('\n'));
+  }
+  return `${name}, ${parts.join('\n')}🙏🏻`;
+}
+function teachers(){
+  const map = new Map();
+  for (const it of data.items) {
+    if (scope === 'hativa' && !['ז','ח','ט'].includes(it.grade)) continue;
+    const k = normName(it.name);
+    if (!map.has(k)) map.set(k, { name: it.name, items: [] });
+    map.get(k).items.push(it);
+  }
+  return [...map.values()].sort((a,b) => Math.min(...a.items.map(i=>i.lesson)) - Math.min(...b.items.map(i=>i.lesson)));
+}
+function waLink(phone, text){
+  return (phone ? `https://wa.me/${phone}` : 'https://wa.me/') + '?text=' + encodeURIComponent(text);
+}
+
+function render(){
+  const out = $('#out');
+  if (!data) { out.innerHTML = ''; return; }
+  const list = teachers();
+  const nSent = list.filter(t => sent.has(normName(t.name))).length;
+  const dayLabel = data.dayName ? `ביום ${data.dayName}` : 'ביום שבקובץ';
+  let h = `<div class="bar"><h2>${esc(data.title.replace(/\s+/g,' ') || 'היעדרויות')}</h2></div>
+  <div class="bar">
+    <div class="seg" id="scope"><button data-v="hativa" class="${scope==='hativa'?'on':''}">חטיבה (ז-ט)</button><button data-v="all" class="${scope==='all'?'on':''}">כל השכבות</button></div>
+    <div class="seg" id="when"><button data-v="today" class="${when==='today'?'on':''}">היום</button><button data-v="tomorrow" class="${when==='tomorrow'?'on':''}">מחר</button><button data-v="day" class="${when==='day'?'on':''}">${esc(dayLabel)}</button></div>
+  </div>
+  <div class="count">${list.length} מורים ממלאי מקום · נשלחו ${nSent}</div>`;
+  if (!list.length) h += `<div class="empty">לא נמצאו מילויי מקום בשכבות האלה.</div>`;
+  for (const t of list) {
+    const k = normName(t.name), phone = phoneFor(t.name);
+    const msg = edited[k] ?? buildMessage(t.name, t.items);
+    const why = [...new Set(t.items.map(i => i.absent).filter(Boolean))].join(', ');
+    h += `<div class="card ${sent.has(k)?'sent':''}" data-k="${esc(k)}">
+      <div class="row"><span class="name">${esc(t.name)}</span>
+        ${t.items.some(i=>i.kind==='early') ? '<span class="tag">הקדמה</span>' : ''}
+        ${new Set(t.items.map(i=>i.lesson)).size < t.items.length ? '<span class="tag warn">שעה כפולה, כדאי לבדוק</span>' : ''}
+        <span class="phone ${phone?'':'missing'}">${phone ? '+' + phone : 'אין טלפון באלפון'}</span></div>
+      ${why ? `<div class="hint">במקום: ${esc(why)}</div>` : ''}
+      <textarea rows="${msg.split('\n').length + 1}">${esc(msg)}</textarea>
+      <div class="row">
+        <a class="send" target="_blank" rel="noopener" href="${esc(waLink(phone, msg))}">שליחה בוואטסאפ</a>
+        ${phone ? '' : '<span class="hint">ייפתח וואטסאפ ותבחרי את איש הקשר</span>'}
+        ${sent.has(k) ? '<button class="ghost undo">בטל סימון</button>' : ''}
+      </div></div>`;
+  }
+  const skipped = data.skipped.filter(s => scope === 'all' || !s.cls || /^[זחט]/.test(s.cls));
+  if (skipped.length) {
+    h += `<details><summary>שורות בלי מורה ממלא מקום (${skipped.length})</summary><ul class="skip">` +
+      skipped.map(s => `<li>שעה ${s.lesson}${s.cls ? ' · ' + esc(s.cls) : ''}${s.what ? ' · ' + esc(s.what) : ''}${s.absent ? ' <span class="hint">(' + esc(s.absent) + ')</span>' : ''}</li>`).join('') + `</ul></details>`;
+  }
+  if (data.notes.length) {
+    h += `<details open><summary>הערות מהקובץ</summary><ul class="notes">` + data.notes.map(n => `<li>${esc(n)}</li>`).join('') + `</ul></details>`;
+  }
+  out.innerHTML = h;
+
+  out.querySelectorAll('#scope button').forEach(b => b.onclick = () => { scope = b.dataset.v; render(); });
+  out.querySelectorAll('#when button').forEach(b => b.onclick = () => { when = b.dataset.v; for (const k in edited) delete edited[k]; render(); });
+  out.querySelectorAll('.card').forEach(card => {
+    const k = card.dataset.k, ta = card.querySelector('textarea'), a = card.querySelector('a.send');
+    ta.oninput = () => { edited[k] = ta.value; a.href = waLink(phoneFor(card.querySelector('.name').textContent), ta.value); };
+    a.onclick = () => setTimeout(() => { sent.add(k); render(); }, 300);
+    const u = card.querySelector('.undo'); if (u) u.onclick = () => { sent.delete(k); render(); };
+  });
+}
+
+// ---------- file input ----------
+function load(file){
+  const r = new FileReader();
+  r.onload = e => {
+    try {
+      const wb = XLSX.read(e.target.result, { type: 'array' });
+      const ws = wb.Sheets[wb.SheetNames[0]];
+      const rows = XLSX.utils.sheet_to_json(ws, { header: 1, defval: null, blankrows: true });
+      data = parseSheet(rows);
+      when = defaultWhen(); sent.clear(); for (const k in edited) delete edited[k];
+      render();
+      $('#out').scrollIntoView({ behavior: 'smooth' });
+    } catch (err) {
+      $('#out').innerHTML = `<div class="empty">לא הצלחתי לקרוא את הקובץ. אפשר לשלוח אותו לאחיה.</div>`;
+      console.error(err);
+    }
+  };
+  r.readAsArrayBuffer(file);
+}
+$('#file').onchange = e => e.target.files[0] && load(e.target.files[0]);
+const drop = $('#drop');
+['dragover','dragenter'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add('over'); }));
+['dragleave','drop'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove('over'); }));
+drop.addEventListener('drop', e => e.dataTransfer.files[0] && load(e.dataTransfer.files[0]));
+</script>
+</body>
+</html>
