@@ -102,7 +102,7 @@ export default function Home() {
           </p>
           <p>
             Teaching, in parallel: AI for Developers with Cursor / Claude Code
-            workshops at Elevation, and math and computer science at a high
+            workshops, and math and computer science at a high
             school in Dimona.
           </p>
           <p>
