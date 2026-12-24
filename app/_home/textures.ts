@@ -108,15 +108,26 @@ export function drawChat(c: CanvasRenderingContext2D, time: number, font: string
   c.fillStyle = "#8fd19c"; c.beginPath(); c.arc(rtl ? 84 : CW - 84, CH - 81, 27, 0, 7); c.fill();
 }
 
+/* How much shorter the last letter is on a phone. */
+export const LETTER = 1.22;
+
 /* The same window, one good Sunday later. */
-export function drawMorning(c: CanvasRenderingContext2D, reply: string, done: string, seen: boolean, font: string, lang: Lang) {
+export function drawMorning(c: CanvasRenderingContext2D, reply: string, done: string, seen: boolean, font: string, lang: Lang, low = false) {
   const t = CHATS[lang], rtl = lang === "he";
   c.direction = rtl ? "rtl" : "ltr";
+  c.save();
+  if (low) c.scale(1, LETTER);
   c.fillStyle = "#faf8f1"; c.fillRect(0, 0, CW, CH);
   c.textBaseline = "middle"; c.textAlign = "center";
   c.font = `500 34px ${font}`;
-  c.fillStyle = "#6e695c"; c.fillText(t.time, CW / 2, 74);
-  let y = 126;
+  const talk: [string, boolean][] = [[t.ready, false], [t.ask, false]];
+  if (seen) talk.push([t.rows, false]);
+  if (reply) talk.push([reply, true]);
+  if (done) talk.push([done, false]);
+  /* On a phone the newest message sits at the bottom, right above the replies. */
+  const all = talk.reduce((sum, [text]) => sum + wrap(c, text, 520).length * 47 + 60, 0);
+  let y = low ? CH / LETTER - 34 - all : 126;
+  c.fillStyle = "#6e695c"; c.fillText(t.time, CW / 2, y - 52);
   const bubble = (w: number, h: number, mine: boolean) => {
     const x = mine !== rtl ? CW - 44 - w : 44;
     c.fillStyle = mine ? "#1f5630" : "#e6e1d3";
@@ -130,11 +141,8 @@ export function drawMorning(c: CanvasRenderingContext2D, reply: string, done: st
     lines.forEach((l, i) => c.fillText(l, rtl ? x + w - 30 : x + 30, y + 43 + i * 47));
     y += h + 22;
   };
-  say(t.ready, false);
-  say(t.ask, false);
-  if (seen) say(t.rows, false);
-  if (reply) say(reply, true);
-  if (done) say(done, false);
+  talk.forEach(([text, mine]) => say(text, mine));
+  c.restore();
 }
 
 /* The three steps, played as the conversation they really are. An example, and labelled as one. */

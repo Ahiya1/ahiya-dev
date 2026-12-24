@@ -1,6 +1,6 @@
 import type { Lang } from "./copy";
 import { CARD, drawCards } from "./cards";
-import { CH, CW, drawAtlas, drawChat, drawMorning, drawTalk, talkStep } from "./textures";
+import { CH, CW, drawAtlas, drawChat, drawMorning, drawTalk, LETTER, talkStep } from "./textures";
 
 /* One set of sheets plays every scene: chat windows, then finished pages,
    then birds. Hand-written WebGL2, no dependencies. Scroll chooses the scene,
@@ -22,23 +22,22 @@ type Pose = number[];
 type Env = { t: number; n: number; since: number; pressed: boolean; gone: number; narrow: boolean; rtl: boolean; exT: number };
 type Form = (i: number, e: Env) => Pose;
 
-/* Held upright: the world on top, the words under it. Must match home.module.css. */
+/* Held upright: the world has the whole screen until the words rise and push it up. Must match home.module.css. */
 export const UPRIGHT = "(max-width: 820px) and (orientation: portrait)";
 
-/* Four Sundays, big enough to read. Two on a phone. The rest wait behind them. */
+/* Four Sundays, big enough to read. The rest wait behind them. */
 const field: Form = (i, { t, since, narrow, rtl }) => {
-  const s = i % 4, seen = i > 0 && i < 5 && (!narrow || s > 1);
+  const s = i % 4, seen = i > 0 && i < 5;
   const side = (s % 2 ? 1 : -1) * (rtl ? -1 : 1), w = narrow ? 2.95 : 2.5;
-  const x = side * w * 0.55, y = narrow ? 0 : (s > 1 ? -1 : 1) * w * 0.68;
+  const x = side * w * 0.55, y = (s > 1 ? -1 : 1) * w * 0.68;
   const k = ease((since - s * 0.14) / 0.7);
   return [x, y + Math.sin(t * 0.5 + s) * 0.04, seen ? 0 : -2, 0, -0.07 * side + Math.sin(t * 0.3 + s) * 0.03 + k * TAU, 0, w, w * 1.25, k, 0, 0, 0, +seen];
 };
 
 const hero: Form = (i, e) => {
   if (i === 0) {
-    /* On a phone the window fills the width and its empty top runs off the screen. */
     const w = e.narrow ? 5.9 : 4.3;
-    return [0, e.narrow ? 0.75 : 0, 0.6, Math.sin(e.t * 0.35) * 0.03, (e.narrow ? -0.05 : -0.13) + Math.sin(e.t * 0.27) * 0.04, 0, w, w * 1.25, 0, 0, 0, 0, 1];
+    return [0, 0, 0.6, Math.sin(e.t * 0.35) * 0.03, (e.narrow ? -0.05 : -0.13) + Math.sin(e.t * 0.27) * 0.04, 0, w, w * 1.25, 0, 0, 0, 0, 1];
   }
   const p = field(i, e);
   return [p[0] * 2.4, p[1] * 2.4, -26 - rnd(i, 2) * 8, 0, 0, 0, p[6], p[7], p[8], 0, 0, 0, 0];
@@ -65,14 +64,14 @@ const turnTo = (a: Pose, b: Pose, m: number) => {
   if (a[11] !== b[11] && a[12] > 0.1 && b[12] > 0.1) p[4] += m * TAU;
   return p;
 };
-const small = (p: Pose, narrow: boolean, side: number, phone = 0.8) => {
+const small = (p: Pose, narrow: boolean, side: number, phone = 1.1) => {
   const s = narrow ? phone : 1;
   p[0] *= s * side; p[1] = p[1] * s; p[6] *= s; p[7] *= s;
   return p;
 };
 const cases: Form = (i, { t, exT, narrow, rtl }) => {
   const m = ease((exT - rnd(i, 9) * 0.15) / 0.55), b = act(i, exT, t);
-  return small(m < 1 ? turnTo(act(i, 99, t), b, m) : b, narrow, rtl ? -1 : 1, 0.95);
+  return small(m < 1 ? turnTo(act(i, 99, t), b, m) : b, narrow, rtl ? -1 : 1, 1.2);
 };
 
 /* The three steps, as the conversation they really are. */
@@ -113,7 +112,7 @@ const page: Form = (i, e) => {
   const { t, narrow } = e;
   if (i === 0) {
     const w = narrow ? 6.2 : 5.3;
-    return [0, (narrow ? -1.1 : -0.35) + Math.sin(t * 0.4) * 0.05, 0.8, 0, -0.1 + Math.sin(t * 0.22) * 0.05, 0, w, w * 1.414, 1, 0, 0, 0, 1];
+    return [0, (narrow ? 0 : -0.35) + Math.sin(t * 0.4) * 0.05, 0.8, 0, -0.1 + Math.sin(t * 0.22) * 0.05, 0, w, w * 1.414, 1, 0, 0, 0, 1];
   }
   const p = helix(i, e);
   return [p[0] * 2.6, p[1] * 1.5, -16 + p[2], p[3], p[4], p[5], p[6], p[7], 1, 0, 0, 0, 0];
@@ -131,10 +130,10 @@ const lift: Form = (i, { t, n }) => {
 const birds: Form = (i, { t, gone, narrow }) => {
   if (i === 0) {
     const k = ease((gone - 1.7) / 1.3), away = Math.max(0, gone - 2.4), go = away * away * 0.55;
-    const w = narrow ? 5.7 : 4.1, up = narrow ? -1.15 + ease(gone / 0.7) * 1.9 : 0.1;
+    const w = narrow ? 5.7 : 4.1, up = narrow ? 0 : 0.1;
     return [go * 1.5, up + Math.sin(t * 0.5) * 0.06 + go * 0.75, 0.6 - go * 1.2,
       mix(Math.sin(t * 0.35) * 0.04, -1.0, k), mix(-0.1 + Math.sin(t * 0.27) * 0.04, 0.15, k), mix(0, -1.25, k),
-      mix(w, 2.6, k), mix(w * 1.25, 1.6, k), 0, k, 0, 0, clamp((7 - go) * 0.6)];
+      mix(w, 2.6, k), mix(w * (narrow ? 1.25 / LETTER : 1.25), 1.6, k), 0, k, 0, 0, clamp((7 - go) * 0.6)];
   }
   const crowd = i % 9 === 0 ? 1 : i % 3 ? 0 : clamp((gone - 2.2 - rnd(i, 15) * 1.8) * 1.2);
   const d = rnd(i, 7), x = ((rnd(i, 6) + t * (0.012 + d * 0.012)) % 1) * 17 - 8.5;
@@ -158,6 +157,13 @@ const grow: Form = (i, { t, narrow, rtl }) => {
 };
 
 const FORMS: Record<string, Form> = { hero, cases, how, keep, grow, field: press, page, lift, birds };
+
+/* On a phone: how far each picture reaches below its middle, so the words can carry it on their edge. */
+const REACH: Record<string, (e: Env) => number> = {
+  hero: () => 3.7, how: () => 3.7, cases: () => 3.5, keep: () => 3.3, grow: () => 2.9, page: () => 4.5, lift: () => 2.6,
+  field: (e) => (e.pressed ? mix(3.9, 3.4, ease((e.since - 0.9) / 1.7)) : 3.9),
+  birds: (e) => mix(3, 1.4, ease((e.gone - 1.7) / 1.3)),
+};
 
 const SKY = `
 uniform vec2 uRes; uniform float uDay, uDawn, uTime, uFloor; uniform vec2 uGlow;
@@ -221,7 +227,7 @@ void main(){
   p = rx(uLook.y)*ry(uLook.x)*p;
   p.z -= uDist; view = p;
   float F = 2.747;
-  gl_Position = vec4(p.x*F/uAsp + uShift.x*-p.z, p.y*F + uShift.y*-p.z, (-p.z*1.002-.2), -p.z);
+  gl_Position = vec4(p.x*F/uAsp + uShift.x*-p.z, p.y*F + (uShift.y+a.w)*-p.z, (-p.z*1.002-.2), -p.z);
 }`;
 const FS = `#version 300 es
 precision highp float;
@@ -339,17 +345,17 @@ export function createWorld(canvas: HTMLCanvasElement, hooks: Hooks, lang: Lang)
   let W = 0, H = 0, narrow = false, raf = 0, last = 0, t = 3, at = -1, chatAt = 0;
   let exAt = 0, howAt = -1, step = 0;
   let printed = "", seen = false, morning = false, answeredAt = -1, reply = "", done = "";
-  let pressedAt = -1, pressedWall = 0, nightWall = -1e9, rewinding = false, mx = 0, my = 0, lx = 0, ly = 0;
+  let pressedAt = -1, pressedWall = 0, nightWall = -1e9, rewinding = false, mx = 0, my = 0, lx = 0, ly = 0, wasY = scrollY;
 
   /* The canvas is as tall as the screen without browser bars. The gap above the words is measured with them. */
-  let open = 1, sharp = 1.75, slow = 0;
+  let tall = 0, sharp = 1.75, slow = 0;
   const upright = matchMedia(UPRIGHT), probe = document.createElement("div");
   probe.style.cssText = "position:fixed;top:0;width:0;height:100svh;visibility:hidden;pointer-events:none";
   document.body.append(probe);
   const size = () => {
     const d = Math.min(devicePixelRatio || 1, sharp);
     W = canvas.clientWidth; H = canvas.clientHeight; narrow = upright.matches;
-    open = narrow ? Math.min(1, (probe.offsetHeight || H) / H) : 1;
+    tall = probe.offsetHeight || H;
     const w = Math.round(W * d), h = Math.round(H * d);
     /* Phone browser bars come and go while scrolling. Only a real change may clear the picture. */
     if (canvas.width === w && canvas.height === h) return;
@@ -362,12 +368,22 @@ export function createWorld(canvas: HTMLCanvasElement, hooks: Hooks, lang: Lang)
     if (slow > 30 && sharp > 1) { sharp = sharp > 1.3 ? 1.25 : 1; slow = 0; size(); }
   };
 
+  /* Phone: a picture floats mid-screen, then rides up on the top edge of its words. */
+  const tops: number[] = [], ends: number[] = [];
+  const float = (k: number, half: number) => {
+    const edge = 40, rest = Math.max(tall * 0.5, k ? ends[k - 1] + edge + half : 0);
+    return Math.min(rest, tops[k] - edge - half);
+  };
+
   const where = () => {
     const line = innerHeight * 0.5;
     /* On narrow screens a scene belongs to the open gap above its words. */
     const mid = scenes.map((el, k) => {
       const r = el.getBoundingClientRect();
-      return narrow && k ? (el.firstElementChild as HTMLElement).getBoundingClientRect().top + innerHeight * 0.05 : r.top + r.height / 2;
+      if (!narrow) return r.top + r.height / 2;
+      const w = el.firstElementChild!.getBoundingClientRect();
+      tops[k] = w.top; ends[k] = w.bottom;
+      return k ? w.top + innerHeight * 0.05 : r.top + r.height / 2;
     });
     if (line <= mid[0]) return 0;
     for (let k = 0; k < mid.length - 1; k++) if (line < mid[k + 1]) return k + (line - mid[k]) / (mid[k + 1] - mid[k]);
@@ -380,8 +396,15 @@ export function createWorld(canvas: HTMLCanvasElement, hooks: Hooks, lang: Lang)
     const k = Math.min(Math.floor(at), scenes.length - 1), frac = at - k;
     const nameA = scenes[k].dataset.scene!, nameB = scenes[Math.min(k + 1, scenes.length - 1)].dataset.scene!;
     const A = FORMS[nameA], B = FORMS[nameB];
+    const asp = W / H, side = lang === "he" ? -1 : 1, shiftX = narrow ? 0 : 0.42 * side;
+    const dist = narrow ? Math.max(10, 20.5 / Math.max(asp * 2, 0.8)) : Math.max(10, 17.5 / asp);
+    /* Where each picture is on the screen, from -1 at the bottom to 1 at the top. */
+    const up = (j: number, name: string) => (narrow ? 1 - (2 * float(j, (REACH[name](env) * 2.747 / dist) * (H / 2))) / H : 0);
+    const upA = up(k, nameA), upB = up(Math.min(k + 1, scenes.length - 1), nameB);
+    /* Over the desert the words have nothing behind them, so the letter waits until they are gone. */
+    const begin = nameA === "lift" ? 0.38 : 0.08;
     for (let i = 0; i < n; i++) {
-      const m = nameA === nameB ? 0 : ease((frac - 0.22 - rnd(i, 9) * 0.2) / 0.34);
+      const m = nameA === nameB ? 0 : narrow ? ease((frac - begin - rnd(i, 9) * 0.12) / 0.24) : ease((frac - 0.22 - rnd(i, 9) * 0.2) / 0.34);
       let p = m < 1 ? A(i, env) : B(i, env);
       if (m > 0 && m < 1) {
         const b = B(i, env), arc = Math.sin(m * Math.PI);
@@ -392,19 +415,17 @@ export function createWorld(canvas: HTMLCanvasElement, hooks: Hooks, lang: Lang)
         p[3] += swirl * (rnd(i, 13) - 0.5) * 2; p[5] += swirl * (rnd(i, 14) - 0.5) * 2;
       }
       if (p[12] <= 0.002) p[6] = p[7] = 0; // nothing to draw
-      data.set([p[0], p[1], p[2], 0, p[3], p[4], p[5], p[6], p[8], p[9], p[10], (i % 4 + 0.5) / 4, p[11], Math.min(p[12], 0.999) + (i === 0 ? 10 : 0), p[7]], i * STRIDE);
+      data.set([p[0], p[1], p[2], mix(upA, upB, m), p[3], p[4], p[5], p[6], p[8], p[9], p[10], (i % 4 + 0.5) / 4, p[11], Math.min(p[12], 0.999) + (i === 0 ? 10 : 0), p[7]], i * STRIDE);
     }
 
     const dawnOf = (name: string) => (name === "lift" || name === "birds" ? 1 : 0);
     /* Real time, so the background keeps up with the text on a slow machine. */
-    const day = pressed ? (still.matches ? 1 : ease((performance.now() - pressedWall) / 1300)) : still.matches ? 0 : 1 - ease((performance.now() - nightWall) / 1300), dawn = mix(dawnOf(nameA), dawnOf(nameB), ease((frac - 0.25) / 0.4));
-    const asp = W / H, side = lang === "he" ? -1 : 1, shiftX = narrow ? 0 : 0.42 * side, shiftY = narrow ? 1 - 0.5 * open : 0;
-    const dist = narrow ? Math.max(10, 20.5 / Math.max(asp * 2, 0.8)) : Math.max(10, 17.5 / asp);
+    const day = pressed ? (still.matches ? 1 : ease((performance.now() - pressedWall) / 1300)) : still.matches ? 0 : 1 - ease((performance.now() - nightWall) / 1300), dawn = mix(dawnOf(nameA), dawnOf(nameB), narrow ? ease((frac - 0.38) / 0.3) : ease((frac - 0.25) / 0.4));
     const env2 = (P: NonNullable<typeof sky>) => {
       gl.useProgram(P.p);
       gl.uniform2f(P.u("uRes"), canvas.width, canvas.height);
-      gl.uniform1f(P.u("uDay"), day); gl.uniform1f(P.u("uDawn"), dawn); gl.uniform1f(P.u("uTime"), t); gl.uniform1f(P.u("uFloor"), narrow ? 1 - 0.45 * open : 0);
-      gl.uniform2f(P.u("uGlow"), 0.5 + shiftX / 2, 0.5 + shiftY / 2);
+      gl.uniform1f(P.u("uDay"), day); gl.uniform1f(P.u("uDawn"), dawn); gl.uniform1f(P.u("uTime"), t); gl.uniform1f(P.u("uFloor"), narrow ? 1 - (0.6 * tall) / H : 0);
+      gl.uniform2f(P.u("uGlow"), 0.5 + shiftX / 2, 0.5 + mix(upA, upB, ease((frac - 0.08) / 0.34)) / 2);
     };
     gl.depthMask(true);
     gl.clear(gl.DEPTH_BUFFER_BIT);
@@ -418,7 +439,7 @@ export function createWorld(canvas: HTMLCanvasElement, hooks: Hooks, lang: Lang)
     gl.uniform1i(sheet.u("uAtlas"), 0); gl.uniform1i(sheet.u("uLive"), 1); gl.uniform1i(sheet.u("uReal"), 2); gl.uniform1i(sheet.u("uCards"), 3);
     gl.uniform1f(sheet.u("uDist"), dist); gl.uniform1f(sheet.u("uAsp"), asp);
     gl.uniform1f(sheet.u("uScrim"), narrow ? 0 : side);
-    gl.uniform2f(sheet.u("uShift"), shiftX, shiftY);
+    gl.uniform2f(sheet.u("uShift"), shiftX, 0);
     gl.uniform2f(sheet.u("uLook"), lx * 0.16, ly * 0.09);
     gl.bindBuffer(gl.ARRAY_BUFFER, inst);
     gl.bufferSubData(gl.ARRAY_BUFFER, 0, data, 0, n * STRIDE);
@@ -432,7 +453,7 @@ export function createWorld(canvas: HTMLCanvasElement, hooks: Hooks, lang: Lang)
     const state = morning ? "m" + seen + reply + (answeredAt >= 0 && (still.matches || t - answeredAt > 0.7) ? "!" : "") : "";
     if (state === printed) return;
     printed = state;
-    if (morning) drawMorning(lc, reply, state.endsWith("!") ? done : "", seen, font, lang); else drawChat(lc, t, font, lang);
+    if (morning) drawMorning(lc, reply, state.endsWith("!") ? done : "", seen, font, lang, narrow); else drawChat(lc, t, font, lang);
     upload(1, live);
   };
 
@@ -452,9 +473,12 @@ export function createWorld(canvas: HTMLCanvasElement, hooks: Hooks, lang: Lang)
     if (still.matches) { at = Math.round(target); if (at === HOW) talk(99); else sunday(); render(); return; }
     t += dt;
     at = at < 0 ? target : at + (target - at) * (1 - Math.exp(-dt * 6));
+    /* On a phone there is no pointer. The paper leans with the scroll instead. */
+    if (narrow) { my = dt > 0 ? Math.max(-2.2, Math.min(2.2, ((scrollY - wasY) / innerHeight / dt) * 1.1)) : 0; mx = Math.sin(t * 0.3) * 0.5; }
+    wasY = scrollY;
     lx += (mx - lx) * dt * 3; ly += (my - ly) * dt * 3;
     /* The conversation starts when the visitor gets to it, and starts over if they come back. */
-    if (Math.abs(at - HOW) < 0.45) { if (howAt < 0) howAt = t; } else if (Math.abs(at - HOW) > 0.9) howAt = -1;
+    if (Math.abs(at - HOW) < (narrow ? 0.62 : 0.45)) { if (howAt < 0) howAt = t; } else if (Math.abs(at - HOW) > 0.9) howAt = -1;
     if (Math.abs(at - HOW) < 1 && t - chatAt > 0.05) { chatAt = t; talk(howAt < 0 ? 0 : t - howAt); }
     if (at < 1 && t - chatAt > 0.07) { chatAt = t; drawChat(lc, t, font, lang); upload(1, live); }
     if (Math.abs(at - HOW) >= 1) sunday();
