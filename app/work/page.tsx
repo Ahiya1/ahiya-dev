@@ -197,7 +197,7 @@ export default function Work() {
           If the work is unclear but important, write.
         </p>
         <p className="mt-4 text-[15.5px] leading-[1.75] text-[var(--color-ink-soft)] sm:text-base">
-          Open to full-time and contract work in applied AI, automation, and
+          Open to contract work in applied AI, automation, and
           research engineering, and to workshops. Email is fastest.
         </p>
         <div className="mt-7">

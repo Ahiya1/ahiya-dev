@@ -27,8 +27,18 @@ export function Experience({ lang = "en" }: { lang?: Lang }) {
   const chat = "https://wa.me/972587789019?text=" + encodeURIComponent(c.mail.split("\n\n\n")[0] + "\n");
   const write = (
     <div className={s.write}>
-      <a className={s.button} href={mail}>{c.cta}</a>
-      <a className={`${s.plain} ${s.tap}`} href={chat} target="_blank" rel="noreferrer">{c.or}</a>
+      {/* In Israel people write on WhatsApp first. In English, email leads. */}
+      {lang === "he" ? (
+        <>
+          <a className={s.button} href={chat} target="_blank" rel="noreferrer">{c.cta}</a>
+          <a className={`${s.plain} ${s.tap}`} href={mail}>{c.or}</a>
+        </>
+      ) : (
+        <>
+          <a className={s.button} href={mail}>{c.cta}</a>
+          <a className={`${s.plain} ${s.tap}`} href={chat} target="_blank" rel="noreferrer">{c.or}</a>
+        </>
+      )}
     </div>
   );
   const canvas = useRef<HTMLCanvasElement>(null);
