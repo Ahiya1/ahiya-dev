@@ -148,7 +148,7 @@ export function drawMorning(c: CanvasRenderingContext2D, reply: string, done: st
 /* The three steps, played as the conversation they really are. An example, and labelled as one. */
 const TALK: Record<Lang, { label: string; turns: Turn[] }> = {
   en: { label: "Ahiya · an example", turns: [me("Every Sunday I turn three Excel files into one weekly report. It takes me two hours."), ai("I read it. It fits in 90 minutes. Here’s what we’ll build, and what it costs."), me("Let’s do it."), { me: false, file: true, text: "weekly_report" }, ai("Now you run it.")] },
-  he: { label: "אחיה · דוגמה", turns: [me("כל יום ראשון אני מחבר שלושה קבצי אקסל לדוח שבועי אחד. זה לוקח לי שעתיים."), ai("קראתי. זה נכנס בשעה וחצי. הנה מה שנבנה, וכמה זה עולה."), me("בוא נעשה את זה."), { me: false, file: true, text: "weekly_report" }, ai("עכשיו אתם מריצים.")] },
+  he: { label: "אחיה · דוגמה", turns: [me("כל יום ראשון אני מחבר שלושה קבצי אקסל לדוח שבועי אחד. זה לוקח לי שעתיים."), ai("קראתי. זה נכנס בשעה וחצי. הנה מה שנבנה, וכמה זה עולה."), me("בוא נעשה את זה."), { me: false, file: true, text: "weekly_report" }, ai("עכשיו אתה מריץ.")] },
 };
 /* When each message lands. My own messages are typed first. */
 const landings = (lang: Lang) => {

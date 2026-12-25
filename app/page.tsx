@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Experience } from "./_home/Experience";
 
 const title = "אחיה בוטמן";
-const description = "תנו לי משהו שאתם עושים שוב ושוב. אני אהפוך אותו למערכת שעושה אותו בשבילכם.";
+const description = "תנו לי משהו שאתם עושים שוב ושוב. אני אבנה מערכת שעושה את זה בשבילכם.";
 
 export const metadata: Metadata = {
   title,
